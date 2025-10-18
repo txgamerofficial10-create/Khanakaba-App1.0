@@ -1,0 +1,430 @@
+<script type="text/javascript">
+	atOptions = {
+		'key' : 'fd1a2e8ee07caf763f6e0f18ffe99b93',
+		'format' : 'iframe',
+		'height' : 50,
+		'width' : 320,
+		'params' : {}
+	};
+</script>
+<script type="text/javascript" src="//www.highperformanceformat.com/fd1a2e8ee07caf763f6e0f18ffe99b93/invoke.js"></script>
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kaaba Link Sharer</title>
+    
+    <style>
+        :root {
+            /* Light Mode Variables (Default) */
+            --bg-color: #f0f2f5;
+            --card-bg: #ffffff;
+            --text-color: #333;
+            --primary-color: #007bff;
+            --primary-dark: #0056b3;
+            --shadow-color: rgba(0, 0, 0, 0.15);
+            --greeting-bg: #e6f2ff;
+            --greeting-border: #b3d7ff;
+            --water-color: #007bff;
+        }
+
+        /* Dark Mode Variables */
+        body.dark-mode {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-color: #e0e0e0;
+            --primary-color: #4a90e2;
+            --primary-dark: #3a7bd5;
+            --shadow-color: rgba(0, 0, 0, 0.5);
+            --greeting-bg: #1c2b3d;
+            --greeting-border: #2c4a6d;
+            --water-color: #0056b3;
+        }
+
+        /* Base Styles */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            text-align: center;
+            padding: 20px;
+            margin: 0;
+            padding-bottom: 100px;
+            transition: background-color 0.4s, color 0.4s;
+        }
+        
+        /* Header and Theme Switch */
+        .header {
+            max-width: 400px;
+            margin: 0 auto 20px auto;
+            display: flex;
+            justify-content: flex-end;
+            position: relative;
+            z-index: 20;
+        }
+        
+        #themeToggle {
+            background: var(--card-bg);
+            color: var(--text-color);
+            border: 1px solid var(--text-color);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        #themeToggle:hover {
+            background: var(--primary-color);
+            color: var(--card-bg);
+        }
+
+        /* Greeting message aur animation */
+        #greeting {
+            font-size: 2em;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            padding: 15px;
+            background: var(--greeting-bg);
+            border-radius: 8px;
+            border: 2px solid var(--greeting-border);
+            box-shadow: 0 4px 10px var(--shadow-color);
+        }
+        
+        @keyframes fadeInZoom {
+            0% { opacity: 0; transform: scale(0.8) translateY(20px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        
+        #greeting.animate {
+            animation: fadeInZoom 1.2s ease-out forwards;
+        }
+
+        /* Image ki styling */
+        #kaabaImage {
+            max-width: 350px;
+            width: 90%;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px var(--shadow-color);
+            margin-bottom: 25px;
+        }
+
+        /* Naam likhne wala card */
+        .card {
+            background: var(--card-bg);
+            max-width: 400px;
+            margin: 0 auto;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px var(--shadow-color);
+            position: relative;
+            z-index: 10;
+            transition: background-color 0.4s;
+        }
+        
+        .card h2 {
+            margin-top: 0;
+            color: var(--text-color);
+            font-size: 1.5em;
+        }
+        
+        /* Input box */
+        input[type="text"] {
+            width: calc(100% - 24px);
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            background: var(--bg-color);
+            color: var(--text-color);
+            transition: all 0.3s;
+        }
+        
+        /* Primary Button */
+        .primary-btn {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+            width: 100%;
+        }
+        
+        .primary-btn:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        /* WhatsApp Share Button */
+        #whatsappShareBtn {
+            background-color: #25d366; /* WhatsApp Green */
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+            margin-top: 15px;
+            width: 100%;
+        }
+
+        #whatsappShareBtn:hover {
+            background-color: #1faa54;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+        
+        /* Link Container */
+        #linkContainer {
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        #generatedLink {
+            background-color: var(--bg-color);
+            border: 1px dashed var(--text-color);
+            font-size: 14px;
+            cursor: pointer; /* User click karke copy kar sake */
+        }
+        
+        /* === Water Animation === */
+        .water-animation {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 80px;
+            background-color: var(--water-color);
+            overflow: hidden;
+            z-index: 1;
+            transition: background-color 0.4s;
+        }
+        
+        .water-animation::before,
+        .water-animation::after {
+            content: "";
+            position: absolute;
+            width: 300%;
+            height: 200px;
+            background: var(--bg-color);
+            border-radius: 45% 50%;
+            animation: wave 10s linear infinite;
+            transition: background 0.4s;
+        }
+        
+        .water-animation::after {
+            border-radius: 40% 50%;
+            animation: wave 15s linear infinite;
+            opacity: 0.7;
+            bottom: 5px;
+        }
+        
+        @keyframes wave {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        
+    </style>
+</head>
+<body>
+    
+    <div class="header">
+        <button id="themeToggle" title="Switch Theme">🔆</button>
+    </div>
+
+    <div id="greeting" class="hidden"></div>
+
+    <img src="Kaba.jpeg" alt="Kaaba" id="kaabaImage">
+
+    <div class="card">
+        <h2>Apna Naam Likhein</h2>
+        <input type="text" id="nameInput" placeholder="Yahan apna naam type karein...">
+        
+        <button id="generateLinkBtn" class="primary-btn">Generate Link</button>
+        
+        <div id="linkContainer" class="hidden">
+            <p style="margin-bottom: 10px; font-weight: bold;">Link successfully generated!</p>
+            <input type="text" id="generatedLink" readonly value="[Link will appear here]">
+            
+            <button id="shareActionBtn" class="primary-btn" style="margin-top: 15px;">Share Via Apps</button>
+            
+            <button id="whatsappShareBtn">Share with WhatsApp</button>
+        </div>
+    </div>
+    
+    <div class="water-animation"></div>
+
+
+    <script>
+        // === Theme Management ===
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+
+        function applyTheme(isDark) {
+            if (isDark) {
+                body.classList.add('dark-mode');
+                themeToggle.textContent = '🌙';
+                themeToggle.title = 'Switch to Light Mode';
+            } else {
+                body.classList.remove('dark-mode');
+                themeToggle.textContent = '🔆';
+                themeToggle.title = 'Switch to Dark Mode';
+            }
+        }
+
+        function loadTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+            if (savedTheme === 'dark') {
+                applyTheme(true);
+            } else if (savedTheme === 'light') {
+                applyTheme(false);
+            } else {
+                applyTheme(prefersDark);
+            }
+        }
+
+        themeToggle.addEventListener('click', () => {
+            const isDark = body.classList.contains('dark-mode');
+            const newTheme = isDark ? 'light' : 'dark';
+            
+            applyTheme(!isDark);
+            localStorage.setItem('theme', newTheme);
+        });
+
+
+        // === Main Application Logic ===
+        window.addEventListener('DOMContentLoaded', () => {
+            
+            loadTheme(); // Load theme
+
+            const greetingEl = document.getElementById('greeting');
+            const nameInput = document.getElementById('nameInput');
+            const generateLinkBtn = document.getElementById('generateLinkBtn'); // Naya button
+            const shareActionBtn = document.getElementById('shareActionBtn'); // Share Via Apps
+            const whatsappShareBtn = document.getElementById('whatsappShareBtn'); // Direct WhatsApp
+            const linkContainer = document.getElementById('linkContainer');
+            const generatedLinkInput = document.getElementById('generatedLink');
+
+            let currentShareData = null; // Generated data ko store karne ke liye variable
+
+            // 1. URL se 'from' parameter (bhejnewale ka naam) check karna
+            const urlParams = new URLSearchParams(window.location.search);
+            const senderName = urlParams.get('from');
+
+            if (senderName) {
+                const decodedName = decodeURIComponent(senderName);
+                greetingEl.textContent = `Thanks For Visit, ${decodedName}!`;
+                greetingEl.classList.remove('hidden');
+                greetingEl.classList.add('animate');
+            }
+
+            // Function to generate the share URL and message
+            function generateShareData() {
+                const name = nameInput.value.trim();
+                
+                if (name === "") {
+                    alert("Please enter your name first.");
+                    return null;
+                }
+
+                // Temporary link: isse sirf copy/share ke liye istemal karna hai
+                const baseUrl = window.location.origin + window.location.pathname;
+                const newUrl = `${baseUrl}?from=${encodeURIComponent(name)}`;
+                const message = `Aapke liye ${name} ki taraf se Kaaba Share Link! Zaroor dekhein.`;
+                
+                return { name, newUrl, message };
+            }
+            
+            // 2. NAYA STEP: Generate Link Button Click
+            generateLinkBtn.addEventListener('click', () => {
+                const data = generateShareData();
+                if (!data) return;
+
+                currentShareData = data; // Data store karein
+                generatedLinkInput.value = data.newUrl; // Link box mein value set karein
+                linkContainer.classList.remove('hidden'); // Link box aur share buttons show karein
+            });
+
+            // 3. Share Via Apps Button (Native Share Sheet)
+            shareActionBtn.addEventListener('click', async () => {
+                // Ensure data is generated before sharing
+                if (!currentShareData) {
+                    alert("Pahle Link Generate Karein.");
+                    return;
+                }
+
+                const shareData = {
+                    title: 'A Special Greeting',
+                    text: currentShareData.message,
+                    url: currentShareData.newUrl,
+                };
+
+                // Native Share API (Mobile App Share Sheet)
+                if (navigator.share) {
+                    try {
+                        await navigator.share(shareData);
+                    } catch (err) {
+                        console.log('Native share failed: ', err);
+                        alert("Share apps open nahi ho sake. Neeche 'Share with WhatsApp' button istemal karein.");
+                    }
+                } else {
+                    // Fallback for Desktop: Inform user to copy link or use WhatsApp
+                    alert("Aap desktop par hain. Link copy ho chuka hai, ya neeche 'Share with WhatsApp' button istemal karein.");
+                    
+                    // Link copy karne ki koshish (background mein)
+                    generatedLinkInput.select();
+                    document.execCommand('copy');
+                }
+            });
+
+            // 4. WhatsApp Direct Button 
+            whatsappShareBtn.addEventListener('click', () => {
+                // Ensure data is generated before sharing
+                if (!currentShareData) {
+                    alert("Pahle Link Generate Karein.");
+                    return;
+                }
+
+                const textToShare = encodeURIComponent(currentShareData.message + " " + currentShareData.newUrl);
+
+                // Seedha WhatsApp Web/App kholna
+                window.open(`https://api.whatsapp.com/send?text=${textToShare}`, '_blank');
+            });
+
+            // 5. Link Box par click karne se copy ho jaye
+            generatedLinkInput.addEventListener('click', () => {
+                generatedLinkInput.select();
+                document.execCommand('copy');
+                alert("Link copied to clipboard!");
+            });
+
+        });
+    </script>
+
+</body>
+</html>
+<script type="text/javascript">
+	atOptions = {
+		'key' : 'fd1a2e8ee07caf763f6e0f18ffe99b93',
+		'format' : 'iframe',
+		'height' : 50,
+		'width' : 320,
+		'params' : {}
+	};
+</script>
+<script type="text/javascript" src="//www.highperformanceformat.com/fd1a2e8ee07caf763f6e0f18ffe99b93/invoke.js"></script>
